@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supragna | Velagapudi Siddhartha College</title>
+  <!-- Google Fonts: Cinzel for regal headings & Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating Decorative Lanterns -->
+  <div class="lantern lantern-left" aria-hidden="true"></div>
+  <div class="lantern lantern-right" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="brand">
+        <span class="dragon-badge">龍</span>
+        <div class="brand-text">
+          <span class="brand-title">SUPRAGNA</span>
+          <span class="brand-sub">VR Siddhartha College</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="authArea">
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+        <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="dragon-watermark" aria-hidden="true">龍</div>
+    <div class="container hero-content">
+      <div class="pill-tag">Velagapudi Ramakrishna Siddhartha Engineering College</div>
+      <h1 class="hero-title">
+        UNLEASH THE <span class="text-red">DRAGON</span>
+      </h1>
+      <p class="hero-subtitle">
+        Welcome to <strong>SUPRAGNA</strong> — the flagship annual techno-cultural fest of Velagapudi Siddhartha College. Compete, celebrate, and conquer the arena.
+      </p>
+      
+      
+
+      
+
+      <!-- Countdown Timer -->
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Minutes</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Seconds</small>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#events" class="btn btn-primary btn-lg">Explore Events</a>
+        <button class="btn btn-outline btn-lg" onclick="openRegisterModal('All-Access Fest Pass')">Register Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Highlights -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">The Spirit of Supragna</span>
+        <h2>Where Tradition Meets Innovation</h2>
+        <div class="red-divider"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>25+</h3>
+          <p>Competitive Events</p>
+        </div>
+        <div class="stat-card">
+          <h3>3,000+</h3>
+          <p>Student Participants</p>
+        </div>
+        <div class="stat-card">
+          <h3>₹1.5L+</h3>
+          <p>Prize Pool</p>
+        </div>
+        <div class="stat-card">
+          <h3>2 Days</h3>
+          <p>Non-Stop Action</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" class="section events-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Arenas & Competitions</span>
+        <h2>Featured Events</h2>
+        <div class="red-divider"></div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="technical">Technical</button>
+        <button class="filter-btn" data-filter="cultural">Cultural</button>
+        <button class="filter-btn" data-filter="gaming">Gaming & Sports</button>
+      </div>
+
+      <!-- Dynamic Event Cards injected by script.js -->
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Schedule Section -->
+  <section id="schedule" class="section schedule-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Event Itinerary</span>
+        <h2>Two Days of Fire</h2>
+        <div class="red-divider"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="time-badge">Day 1 • 09:30 AM</span>
+            <h3>Inauguration & Dragon Dance Opening</h3>
+            <p>Main Auditorium — Traditional lamp lighting, welcome address, and grand cultural kickoff.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="time-badge">Day 1 • 11:00 AM</span>
+            <h3>Code of the Dragon (Hackathon) & Tech Expo</h3>
+            <p>CSE Innovation Lab & Seminar Hall — Kickoff of the coding marathon and project demos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="time-badge">Day 2 • 10:00 AM</span>
+            <h3>Esports Finals & Robotics Arena</h3>
+            <p>Student Activity Center — Live knockout brackets and autonomous bot battles.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="time-badge">Day 2 • 05:30 PM</span>
+            <h3>Grand Cultural Night & Prize Distribution</h3>
+            <p>Open Air Stage — Battle of the bands, dance finals, and awarding the Supragna Trophy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="dragon-badge">龍</span>
+          <div class="brand-text">
+            <span class="brand-title">SUPRAGNA</span>
+            <span class="brand-sub">VR Siddhartha College</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Annual Student Fest hosted at Velagapudi Ramakrishna Siddhartha Engineering College, Kanuru, Vijayawada, Andhra Pradesh.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#" onclick="openRegisterModal('General Entry'); return false;">Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li>📍 Kanuru, Vijayawada – 520007</li>
+          <li>📧 supragna@vrsec-fest.example</li>
+          <li>📞 +91 98765 43210</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026–2027 Supragna Fest • Velagapudi Siddhartha College. Built with pride.</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Sign Up Modal -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('signupModal')">×</button>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Sign up to register for events and save your digital passes.</p>
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="suName">Full Name</label>
+          <input type="text" id="suName" placeholder="e.g., Sai Kiran" required />
+        </div>
+        <div class="form-group">
+          <label for="suEmail">College Email</label>
+          <input type="email" id="suEmail" placeholder="you@vrsec.ac.in" required />
+        </div>
+        <div class="form-group">
+          <label for="suRoll">Roll Number</label>
+          <input type="text" id="suRoll" placeholder="e.g., 248W1A0501" required />
+        </div>
+        <div class="form-group">
+          <label for="suPassword">Password</label>
+          <input type="password" id="suPassword" placeholder="Minimum 6 characters" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+      </form>
+      <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal'); return false;">Login</a></p>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+      <h2>Welcome Back</h2>
+      <p class="modal-sub">Login to access your registered Supragna passes.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="liEmail">Email</label>
+          <input type="email" id="liEmail" placeholder="you@vrsec.ac.in" required />
+        </div>
+        <div class="form-group">
+          <label for="liPassword">Password</label>
+          <input type="password" id="liPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+      <p class="modal-switch">New to Supragna? <a href="#" onclick="switchModal('loginModal', 'signupModal'); return false;">Create an account</a></p>
+    </div>
+  </div>
+
+  <!-- Event Registration Modal -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+      <h2>Event Registration</h2>
+      <p class="modal-sub">Reserve your spot for Supragna.</p>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regEvent">Selected Event</label>
+          <select id="regEvent" required></select>
+        </div>
+        <div class="form-group">
+          <label for="regName">Participant Name</label>
+          <input type="text" id="regName" placeholder="Full Name" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@vrsec.ac.in" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+        <div class="form-group">
+          <label for="regCollege">College / Department</label>
+          <input type="text" id="regCollege" value="VR Siddhartha Engineering College" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Registration</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Passes Modal -->
+  <div class="modal-overlay" id="passesModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('passesModal')">×</button>
+      <h2>My Passes</h2>
+      <p class="modal-sub">Your confirmed Supragna event registrations.</p>
+      <div id="passesList" class="passes-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
